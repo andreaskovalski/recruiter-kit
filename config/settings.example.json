@@ -1,0 +1,23 @@
+{
+  "imap_host": "imap.gmail.com",
+  "imap_port": 993,
+  "skip_gmail_promotions_social": true,
+  "max_attachment_mb": 10,
+  "sender_rules": [
+    {"match": "jobalerts-noreply@linkedin.com", "category": "ignore"},
+    {"match": "@linkedin.com", "category": "linkedin"},
+    {"match": "calendly.com", "category": "meeting"},
+    {"match": "calendar-notification@google.com", "category": "meeting"},
+    {"match": "pracuj.pl", "category": "job_board"},
+    {"match": "justjoin.it", "category": "job_board"},
+    {"match": "nofluffjobs.com", "category": "job_board"},
+    {"match": "theprotocol.it", "category": "job_board"},
+    {"match": "newsletter", "category": "ignore"},
+    {"match": "noreply@", "category": "notification"},
+    {"match": "no-reply@", "category": "notification"}
+  ],
+  "save_cv_from_categories": ["candidate", "job_board", "linkedin", "other"],
+  "require_cv_hint_for": ["other"],
+  "quiet_categories": ["notification"],
+  "flag_regex": "aplikacja|application|\\bCV\\b|resume|życiorys|kandydat|candidate|rezygn|withdraw"
+}

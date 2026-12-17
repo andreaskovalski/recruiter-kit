@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(/**)",
+      "Edit(/state/**)",
+      "Edit(/drafts/**)",
+      "Edit(/vacancies/**)",
+      "Bash(python scripts/:*)",
+      "Bash(python3 scripts/:*)",
+      "Bash(.venv/bin/python scripts/:*)",
+      "Bash(.venv/Scripts/python.exe scripts/:*)",
+      "Bash(.venv\\Scripts\\python.exe scripts\\:*)"
+    ],
+    "deny": [
+      "Edit(/scripts/**)",
+      "Edit(/.claude/**)",
+      "Edit(/candidates/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(scp:*)",
+      "Bash(ssh:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}
