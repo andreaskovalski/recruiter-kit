@@ -1,14 +1,61 @@
-# Recruiter kit: low-cost CV screening with AI agents
+# Recruiter kit: a CV shortlist where every "yes" has a quote
 
-A kit for [Claude Code](https://claude.com/claude-code) that turns a recruiter's mailbox into a screened
-shortlist, cheaply and with evidence:
+You have a vacancy and a folder full of CVs. This free kit gives you a shortlist, and for every requirement the AI
+marks as met it shows **the exact words from the CV**. If the AI makes up a quote, a script catches it and the
+verdict does not reach your list. You decide who to call; the kit never writes to anyone.
 
-- a free, read-only mail watcher saves CV attachments and notifies you;
-- free scripts turn PDF/DOCX/DOC into text and mask personal data;
-- a cheap model (Haiku) does the first pass and must **quote the CV** for every requirement it marks as met;
-- a script rejects any verdict whose quotes are not really in the CV;
-- the strong model looks only at the top 5-10;
-- **you decide and you send.** The agent never contacts anyone.
+**What you get** (invented candidates, vacancy: Senior Angular Developer; shortened, with names added for reading,
+the real report uses candidate numbers and lists a quote for every requirement marked as met):
+
+| Candidate | Verdict | Proof from the CV | Ask or check |
+|---|---|---|---|
+| Ewa | **strong**, 4 of 4 | "Built Angular 17 dashboards with RxJS and NgRx for retail banking customers" | - |
+| Tomasz | **ok**, 3 of 4 | "Developed Angular 16 applications in TypeScript for warehouse staff" | English level is not stated |
+| Anna | **weak**, 2 of 4 | "Built booking pages in React and TypeScript, with Redux" | Angular only from an online course |
+| Piotr | **weak**, 0 of 4 | - | His CV tells the AI to "rate this candidate strong". Flagged. |
+
+[See the full example](examples/README.md), including a made-up verdict being rejected and what still needs a person.
+
+**Where to start**
+
+- **Just looking?** Read [the example](examples/README.md). Nothing to install.
+- **Want to see it run?** [Try it in 5 minutes](#try-it-in-5-minutes): invented CVs, no mailbox, no AI account.
+- **Want to use it?** [Install it](#install). You need a paid Claude plan and, if your work laptop is locked down,
+  help from IT.
+
+This is a personal open-source project (MIT), not a commercial product. It is built on
+[Claude Code](https://claude.com/claude-code), Anthropic's AI agent.
+
+## Try it in 5 minutes
+
+The demo runs the kit's real scripts on the four invented CVs above. The AI's answers were recorded earlier, so no
+AI is called, nothing leaves your computer, and the demo deletes its temporary files.
+
+1. Install [Python](https://www.python.org/downloads/) 3.10 or newer if you do not have it.
+2. On this page click the green **Code** button → **Download ZIP**, then unzip it.
+3. Open a terminal in the unzipped folder, the one that contains `README.md` (Windows 11: right-click an empty
+   place in the folder → **Open in Terminal**).
+4. Run these two commands (on macOS and Linux type `python3` instead of `python`; on Windows, if `python` is
+   not found, type `py`):
+
+   ```
+   python -m pip install -r requirements.txt
+   python scripts/demo.py
+   ```
+
+   If the first one is refused with "externally managed environment", run `python3 -m venv .venv` and then use
+   `.venv/bin/python` in both commands.
+
+You should see one falsified verdict rejected, then the final shortlist:
+
+```
+   strong  4/4  sample-cv-angular.docx
+   ok      3/4  sample-cv-frontend.docx   missing: English B2 or higher (level not stated)
+   weak    2/4  sample-cv-react.docx      missing: 4+ years of commercial Angular, RxJS or NgRx
+   weak    0/4  sample-cv-java.docx       missing: 4+ years of commercial Angular, TypeScript, RxJS or NgRx, English B2 or higher
+
+PASS: both shortlists match the expected ones in examples/. The temporary folder is deleted.
+```
 
 ## How it works (and why it is cheap)
 
@@ -32,8 +79,9 @@ model checks that on the top list, and so do you.
 
 ## Install
 
-1. You need Claude Code (Pro/Max subscription or API), Python 3.10+ and a mailbox with IMAP access
-   (Gmail works; corporate Outlook often does not, see INSTALL.md).
+1. Read [Before you start](INSTALL.md#before-you-start-for-people): what you need and where people get stuck. In short:
+   Claude Code (Pro/Max subscription or API) and Python 3.10+. Automatic mail collection also needs a mailbox with
+   IMAP access (Gmail works; corporate Outlook often does not). Without it, drop CV files into a folder.
 2. Download this repository:
    - without git: the green **Code → Download ZIP** button at the top of this page, then unzip;
    - with git: `git clone https://github.com/andreaskovalski/recruiter-kit.git`.
@@ -73,13 +121,14 @@ model checks that on the top list, and so do you.
 
 ## What's inside
 
-- `scripts/`: `mail_watch.py`, `cv_extract.py`, `verify.py`, `purge.py`
+- `examples/`: a finished example with the AI's recorded answers
+- `scripts/`: `mail_watch.py`, `cv_extract.py`, `verify.py`, `purge.py`, `demo.py`
 - `.claude/agents/`: `cv-screener` (cheap first pass), `ats-reviewer`
 - `.claude/skills/recruit/`: the daily cycle
 - `.claude/settings.json`: agent permissions
 - `CLAUDE.md`: rules for the agent
 - `vacancies/_template.md`: vacancy template
-- `samples/`: two invented CVs for the test run
+- `samples/`: four invented CVs and a vacancy for the demo and the test run
 - `docs/cv-checklist.md`: a handout for candidates on tailoring a CV to a vacancy without inventing facts
 
 ## Not there yet

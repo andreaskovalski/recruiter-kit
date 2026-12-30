@@ -94,6 +94,13 @@ def main(vacancy):
     for v, verified, _ in trusted:
         out.append(f"| {v['fit']} | {verified}/{must} | {v['id']} | {cell(v.get('missing'))} | "
                    f"{cell(v.get('red_flags'))} | {cell(v.get('summary'))} |")
+    proven = [(v, n) for v, n, _ in trusted if n]
+    if proven:
+        out += ["", "## Proof: the CV's own words", ""]
+        for v, _ in proven:
+            out += [f"**{v['id']}** ({v['fit']})", ""]
+            out += [f"- {cell(item.get('req'))}: \"{cell(item['quote'])}\"" for item in v["met"]] + [""]
+        out.pop()
     if rejected:
         out += ["", f"## Rejected verdicts ({len(rejected)}): screened again on the next batch run", ""]
         out += [f"- {v['id']} (claimed {cell(v.get('fit'))}): {cell('; '.join(p))}" for v, _, p in rejected]
