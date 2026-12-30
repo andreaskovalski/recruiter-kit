@@ -31,7 +31,7 @@
 - `candidates/<id>/`: original file, `cv.txt`, `cv.anon.txt`, `meta.json` (id = hash of the file).
 - `state/`: mail log and status, batches, verdicts, shortlists, `pipeline.md`, `keep.txt` (ids kept past retention).
 - `drafts/`: messages to candidates (never sent by Claude).
-- `docs/cv-checklist.md`: advice to give candidates. `samples/`: four synthetic CVs and a vacancy for the test run.
+- `docs/index.html`, `docs/*.js`: a public web page, not part of the cycle. `docs/cv-checklist.md`: advice to give candidates. `samples/`: four synthetic CVs and a vacancy for the test run.
 - `examples/`: a finished example; `scripts/demo.py` replays it offline (no model, temporary folder).
 - Skill `recruit` runs the cycle; agents `cv-screener` (cheap) and `ats-reviewer`.
 - `.claude/settings.json`: permissions (scripts and state allowed; web, scripts/agents editing denied).

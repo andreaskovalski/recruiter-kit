@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>CV proof check: is the AI's quote really in the CV?</title>
+<meta name="description" content="Screen CVs with the AI chat you already use, then check that every quote it gives is really in the CV. Free, runs in your browser.">
+<meta property="og:title" content="CV proof check">
+<meta property="og:description" content="Screen CVs with the AI chat you already use, then check that every quote is really in the CV.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <p class="brand">Recruiter kit</p>
+  <h1>Your AI says the candidate fits. <mark>Check the proof.</mark></h1>
+  <p class="lead">This page writes the screening request for ChatGPT, Gemini, Copilot or Claude. Then it checks that every
+    quote in the answer is really in the CV.</p>
+  <p class="actions"><button id="example" class="primary" type="button">Show me an example</button>
+    <a href="#vacancy">Start with my own vacancy</a></p>
+  <p class="fine">CV files are read inside your browser. This page does not upload, store or track anything.</p>
+  <noscript><p class="notice bad">This page needs JavaScript.</p></noscript>
+</header>
+
+<main>
+  <div id="example-bar" class="notice" hidden>
+    <p><strong>This is an example with four invented candidates.</strong> The answer in step 4 was recorded from a real AI.</p>
+    <p class="actions"><button id="tamper" type="button">What if the AI makes something up?</button>
+      <button id="reset" type="button">Clear the example</button></p>
+  </div>
+
+  <section id="vacancy">
+    <h2><span class="num">1</span> The vacancy</h2>
+    <label for="title">Job title</label>
+    <input id="title" autocomplete="off" placeholder="Senior Accountant">
+    <label for="musts">Must-haves, one per line</label>
+    <textarea id="musts" rows="5" placeholder="5+ years in accounting&#10;SAP&#10;English B2 or higher"></textarea>
+    <p class="hint">Three to six work best. Only what a CV can prove: "SAP", not "team player".</p>
+    <label for="notes">Notes for the AI (optional)</label>
+    <input id="notes" autocomplete="off" placeholder="Internships do not count as experience">
+  </section>
+
+  <section id="cvs">
+    <h2><span class="num">2</span> The CVs</h2>
+    <label id="drop" for="files"><strong>Drop CVs here or choose files</strong><span>PDF or DOCX, up to about 10 at a time</span></label>
+    <input id="files" class="visually-hidden" type="file" multiple accept=".pdf,.docx,.txt">
+    <p id="reading" class="hint" role="status"></p>
+    <ul id="cv-list" aria-live="polite"></ul>
+    <label for="hide">Names or other words to hide</label>
+    <input id="hide" autocomplete="off" placeholder="Anna Kowalska, Jan Nowak">
+    <p class="hint">E-mails, phone numbers, links, ID numbers, birth dates and address lines are hidden for you. Names are
+      not: add them here, each word is hidden everywhere. Open a CV above to see exactly what the AI will get.</p>
+  </section>
+
+  <section id="ask">
+    <h2><span class="num">3</span> Ask your AI</h2>
+    <div class="notice"><p><strong>Use only an AI service your employer has approved for candidate data.</strong> When you paste the
+      request, the CV text goes to that service. Hiding contacts does not make a CV anonymous. A personal free account is
+      usually not approved.</p></div>
+    <p class="actions"><button id="copy" class="primary" type="button">Copy the request</button><span id="copy-status" role="status"></span></p>
+    <p class="hint">Start a new chat, paste, and send.</p>
+    <details id="prompt-box"><summary>See the request</summary><textarea id="prompt" rows="12" readonly aria-label="Request for the AI"></textarea></details>
+  </section>
+
+  <section id="check">
+    <h2><span class="num">4</span> Check the answer</h2>
+    <label for="answer">Paste the whole answer from the chat</label>
+    <textarea id="answer" rows="6" spellcheck="false"></textarea>
+    <p class="actions"><button id="run" class="primary" type="button">Check the quotes</button><span id="run-status" role="status"></span></p>
+  </section>
+
+  <section id="results" hidden tabindex="-1" aria-label="Shortlist">
+    <h2>Shortlist</h2>
+    <p id="totals"></p>
+    <div id="rows"></div>
+    <p class="actions"><button id="tsv" type="button">Copy as a table for Excel</button><span id="tsv-status" role="status"></span></p>
+    <div class="notice"><p><strong>What this check cannot tell you.</strong> It proves that the words are in the CV, not that they
+      prove the requirement or that the CV is true. Read the quotes in context, look at a few weak candidates too, and
+      make the decision yourself.</p></div>
+  </section>
+</main>
+
+<footer>
+  <p>Free and open source (MIT), a personal project. <a href="https://github.com/andreaskovalski/recruiter-kit">Code and the full kit
+    for large volumes</a>. Refreshing or closing this page clears everything.</p>
+</footer>
+</body>
+</html>

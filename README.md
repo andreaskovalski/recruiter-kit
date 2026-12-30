@@ -18,15 +18,35 @@ the real report uses candidate numbers and lists a quote for every requirement m
 
 **Where to start**
 
-- **Just looking?** Read [the example](examples/README.md). Nothing to install.
-- **Want to see it run?** [Try it in 5 minutes](#try-it-in-5-minutes): invented CVs, no mailbox, no AI account.
-- **Want to use it?** [Install it](#install). You need a paid Claude plan and, if your work laptop is locked down,
-  help from IT.
+- **You use ChatGPT, Gemini, Copilot or Claude chat?** Open the **[CV proof check page](https://andreaskovalski.github.io/recruiter-kit/)**.
+  Nothing to install. Press "Show me an example" to see it work. [More about it](#the-page-for-any-ai-chat).
+- **You have many CVs, or want them collected from your mailbox?** [Install the full kit](#install). You need a paid
+  Claude plan and, if your work laptop is locked down, help from IT.
+- **You are technical?** [Run the offline demo](#try-it-in-5-minutes) of the full kit, or read
+  [the example](examples/README.md).
 
-This is a personal open-source project (MIT), not a commercial product. It is built on
+This is a personal open-source project (MIT), not a commercial product. The full kit is built on
 [Claude Code](https://claude.com/claude-code), Anthropic's AI agent.
 
+## The page for any AI chat
+
+[andreaskovalski.github.io/recruiter-kit/](https://andreaskovalski.github.io/recruiter-kit/) works with the chat you already have:
+
+1. Type the must-haves and drop in the CVs (PDF or DOCX, up to about 10 at a time).
+2. Copy the request the page writes, and paste it into your AI chat.
+3. Paste the answer back. The page looks for every quote in the CV, highlights it in context and marks the ones that
+   are not there. It counts the verdict itself instead of trusting the AI's.
+
+The page reads the files inside your browser and uploads nothing. **But the request you paste contains the CV text, and
+that goes to the AI service**, so use only one your employer has approved for candidate data. The page hides contacts,
+ID numbers and birth dates; you add the names to hide. That is pseudonymisation, not anonymisation.
+
+So far the request has been tried with Claude only. If another chat answers in a form the page cannot read, please
+open an issue (without real CVs). Scanned CVs cannot be read.
+
 ## Try it in 5 minutes
+
+This is the demo of the full kit; for the page above, just press "Show me an example".
 
 The demo runs the kit's real scripts on the four invented CVs above. The AI's answers were recorded earlier, so no
 AI is called, nothing leaves your computer, and the demo deletes its temporary files.
@@ -129,6 +149,8 @@ model checks that on the top list, and so do you.
 - `CLAUDE.md`: rules for the agent
 - `vacancies/_template.md`: vacancy template
 - `samples/`: four invented CVs and a vacancy for the demo and the test run
+- `docs/index.html` and the files next to it: the page for any AI chat; `tests/` checks its logic
+  (`node --test "tests/*.test.mjs"`) and the quote check of the kit (`python -m unittest discover tests`)
 - `docs/cv-checklist.md`: a handout for candidates on tailoring a CV to a vacancy without inventing facts
 
 ## Not there yet
@@ -138,4 +160,4 @@ by API, and linking one candidate across several vacancies. Uninstall steps are 
 
 ## License
 
-MIT
+MIT. `docs/vendor/pdfjs` is Mozilla's PDF.js 6.5.438, Apache License 2.0.

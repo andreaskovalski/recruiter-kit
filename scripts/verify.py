@@ -23,8 +23,16 @@ VACANCY_ID = re.compile(r"^[a-z0-9][a-z0-9_]*(?:-[a-z0-9_]+)*$")
 
 def norm(s):
     s = str(s).lower().replace("’", "'").replace("–", "-").replace("—", "-")
+    s = re.sub(r"(?<=\d),(?=\d)", ".", s)  # 2,5 years = 2.5 years
     s = re.sub(r"[^\w+#.'/-]+", " ", s)  # keep C++, C#, .NET, Node.js, CI/CD
     return " ".join(s.split())
+
+
+def contains(text, quote):
+    """Both normalised. The quote must not start or end inside a word or number: "5 years" is not in "1.5 years",
+    "commercial" is not in "non-commercial"."""
+    return re.search(r"(?<!\w)(?<!\d\.)(?<![^\W\d]-)" + re.escape(quote.strip(" .'-"))
+                     + r"(?![\w+#]|\.\d|-[^\W\d])", text) is not None
 
 
 def must_have_count(vacancy):
@@ -49,7 +57,7 @@ def check(v, must):
         q = norm(quote)
         if len(q.split()) < 3:
             problems.append(f"quote too short: {quote!r}")
-        elif q not in text:
+        elif not contains(text, q):
             problems.append(f"quote not in CV: {quote!r}")
         else:
             verified += 1
