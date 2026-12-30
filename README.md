@@ -1,5 +1,7 @@
 # Recruiter kit: a CV shortlist where every "yes" has a quote
 
+[![tests](https://github.com/andreaskovalski/recruiter-kit/actions/workflows/tests.yml/badge.svg)](https://github.com/andreaskovalski/recruiter-kit/actions/workflows/tests.yml)
+
 You have a vacancy and a folder full of CVs. This free kit gives you a shortlist, and for every requirement the AI
 marks as met it shows **the exact words from the CV**. If the AI makes up a quote, a script catches it and the
 verdict does not reach your list. You decide who to call; the kit never writes to anyone.
